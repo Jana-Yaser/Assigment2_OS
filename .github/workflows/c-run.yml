@@ -1,5 +1,5 @@
  name: Build and Run C Program
- on:
+ "on":
   push:
     branches: [ "main" ]
    workflow_dispatch:
@@ -11,7 +11,7 @@
         uses: actions/checkout@v4
       - name: Compile and Run via Makefile
         run: |
-          if ls *.c 1> /dev/null 2>&1;
+          if ls *.c 1> /dev/null 2>&1; then
           make run
           else
           echo "NO .c files found yet."
