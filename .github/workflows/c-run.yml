@@ -1,11 +1,11 @@
- name: Build and Run C Programs
- on:
-   push:
-       branches:
-             - main
+name: Build and Run C Programs
+
+"on":
+  push:
+    branches: [ "main" ]
   workflow_dispatch:
 
- jobs:
+jobs:
   build-and-run:
     runs-on: ubuntu-latest
     steps:
@@ -14,11 +14,10 @@
 
       - name: Build and Run programs
         run: |
-         make 
-         echo "=== simple_program ==="
-         ./simple_program
-         echo "=== fork ==="
-         ./fork
-         echo "=== output_program ==="
-         ./output_program
-
+          make
+          echo "=== simple_program ==="
+          ./simple_program
+          echo "=== fork ==="
+          ./fork
+          echo "=== output_program ==="
+          ./output_program
