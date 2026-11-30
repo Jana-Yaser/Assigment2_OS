@@ -1,7 +1,7 @@
  name: Build and Run C Programs
  "on":
    push:
-    branches: [ "main" ]
+       branches: [ "main" ]
   workflow_dispatch:
 
  jobs:
