@@ -4,15 +4,13 @@
     branches: [ "main" ]
    workflow_dispatch:
     jobs:
-  build-and-run:
-    runs-on: ubuntu-latest
+      build-and-run:
+        runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Compile and Run via Makefile
+      
+      - name: Run single file
         run: |
-          if ls *.c 1> /dev/null 2>&1; then
-          make run
-          else
-          echo "NO .c files found yet."
-          fi       
+          gcc -wall -wextra simple_program.c -o simple_program
+          ./simple_program
