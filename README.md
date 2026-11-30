@@ -9,7 +9,7 @@ Small C programs that demonstrate process creation with `fork()` and building a 
 | File | What it does |
 |------|--------------|
 | `simple_program.c` | Prints a simple message. |
-| `fork.c` | Calls `fork()` to create a child process. The parent and the child each print their own process ID (PID). `fork()` returns 0 in the child, the child's PID in the parent, and -1 on failure. |
+| `fork.c` | Calls `fork()` to create a child process. The parent and the child each print their own process ID (PID). `fork()` returns 0 in the child, the child's PID in the parent|
 | `file1.c` | Defines the `hello()` function. |
 | `file2.c` | Contains `main()`, which calls `hello()` from `file1.c`. |
 
