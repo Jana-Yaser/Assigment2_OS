@@ -1,16 +1,18 @@
- name: Build and Run C Program
- "on":
+ name: Build and Run C Programs
+ on:
   push:
     branches: [ "main" ]
-   workflow_dispatch:
-    jobs:
-      build-and-run:
-        runs-on: ubuntu-latest
+  workflow_dispatch:
+
+ jobs:
+  build-and-run:
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      
-      - name: Run single file
-        run: |
-          gcc -wall -wextra simple_program.c -o simple_program
-          ./simple_program
+
+      - name: Build all programs
+        run: make
+
+      - name: Run all programs
+        run: make run
