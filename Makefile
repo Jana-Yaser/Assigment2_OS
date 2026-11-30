@@ -1,19 +1,16 @@
 CC = gcc
 CFLAGS = -Wall -Wextra
-MULTI_SRCS = file1.c file2.c
-MULTI_TARGET = output_program
-SINGLE_SRCS = $(filter-out $(MULTI_SRCS),$(wildcard *.c))
-SINGLE_PROGS = $(SINGLE_SRCS:.c=)
-PROGS = $(SINGLE_PROGS) $(MULTI_TARGET)
 
-.PHONY: all run clean
 
-all: $(PROGS)
+.PHONY: all  clean
 
-$(MULTI_TARGET): $(MULTI_SRCS) ; $(CC) $(CFLAGS) $(MULTI_SRCS) -o $@
+all: fork output_program simple_program
+fork: fork.c
+  $(CC) $(CFLAGS) fork.c -o fork
+output_program: file1.c file2.c
+  $(CC) $(CFLAGS) file1.c file2.c -o output_program
+simple_program: simple_program.c
+  $(CC) $(CFLAGS) simple_program.c -o simple_program
 
-%: %.c ; $(CC) $(CFLAGS) $< -o $@
-
-run: all ; @for p in $(PROGS); do echo "== $$p =="; ./$$p || exit 1; done
-
-clean: ; rm -f $(PROGS)
+clean: 
+  rm -f fork output_program simple_program
