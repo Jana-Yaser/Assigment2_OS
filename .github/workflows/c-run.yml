@@ -1,8 +1,9 @@
  name: Build and Run C Program
-on:
+ on:
   push:
     branches: [ "main" ]
-jobs:
+   workflow_dispatch:
+    jobs:
   build-and-run:
     runs-on: ubuntu-latest
     steps:
