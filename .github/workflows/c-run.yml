@@ -1,6 +1,6 @@
  name: Build and Run C Programs
- on:
-  push:
+ "on":
+   push:
     branches: [ "main" ]
   workflow_dispatch:
 
@@ -11,8 +11,13 @@
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build all programs
-        run: make
+      - name: Build and Run programs
+        run: |
+         make 
+         echo "=== simple_program ==="
+         ./simple_program
+         echo "=== fork ==="
+         ./fork
+         echo "=== output_program ==="
+         ./output_program
 
-      - name: Run all programs
-        run: make run
