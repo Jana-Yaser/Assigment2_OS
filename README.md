@@ -15,11 +15,11 @@ Small C programs that demonstrate process creation with `fork()` and building a 
 
 ## The Linker
 
-The linker combines object files and libraries into an executable. It resolves symbol references, such as the call to `hello()` in `file2.c`, which is defined in `file1.c`. It also performs relocation, which assigns and adjusts addresses.
+The linker combines object files and libraries into an executable. 
 
 ## The Loader
 
-The loader prepares an executable to run. It maps its code and data into memory, sets up the stack, loads any required shared libraries with the help of the dynamic linker, and transfers control to the program's entry point.
+The loader prepares an executable to run. It maps its code and data into memory.
 
 ## Installation
 
