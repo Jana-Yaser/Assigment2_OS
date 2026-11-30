@@ -1,0 +1,17 @@
+ name: Build and Run C Program
+on:
+  push:
+    branches: [ "main" ]
+jobs:
+  build-and-run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Compile and Run via Makefile
+        run: |
+          if ls *.c 1> /dev/null 2>&1;
+          make run
+          else
+          echo "NO .c files found yet."
+          fi       
