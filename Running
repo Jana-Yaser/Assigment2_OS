@@ -1,0 +1,11 @@
+$ make
+gcc -Wall -Wextra fork.c -o fork
+gcc -Wall -Wextra file1.c file2.c -o output_program
+gcc -Wall -Wextra simple_program.c -o simple_program
+$ ./simple_program
+This is a simple program.
+$ ./fork
+This is the child process. PID: 413
+This is the parent process. PID: 412
+$ ./output_program
+Hello from file1!
